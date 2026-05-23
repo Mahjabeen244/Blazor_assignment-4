@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "CqV2Ov5PfuQ=",
+  "success": true,
+  "projectFilePath": "/Users/mahi/Blazor_assignment-4/App07-ThemeToggle/App07-ThemeToggle.csproj",
+  "expectedPackageFiles": [
+    "/Users/mahi/.nuget/packages/microsoft.aspnetcore.app.internal.assets/10.0.7/microsoft.aspnetcore.app.internal.assets.10.0.7.nupkg.sha512"
+  ],
+  "logs": []
+}

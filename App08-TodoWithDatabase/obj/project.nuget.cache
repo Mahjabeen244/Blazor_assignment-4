@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "civQi9N03a0=",
+  "success": true,
+  "projectFilePath": "/Users/mahi/Blazor_assignment-4/App08-TodoWithDatabase/App08-TodoWithDatabase.csproj",
+  "expectedPackageFiles": [
+    "/Users/mahi/.nuget/packages/microsoft.aspnetcore.app.internal.assets/10.0.7/microsoft.aspnetcore.app.internal.assets.10.0.7.nupkg.sha512"
+  ],
+  "logs": []
+}
