@@ -1,19 +1,162 @@
-﻿@page "/counter"
+﻿@page "/"
 @rendermode InteractiveServer
+@layout EmptyLayout
 
-<PageTitle>Counter</PageTitle>
+<PageTitle>Click Counter</PageTitle>
 
-<h1>Counter</h1>
+<div style="min-height:100vh; width:100%; background: linear-gradient(160deg, #0a0a1a, #1a1035, #0d2137); font-family: 'Segoe UI', sans-serif; padding: 3rem 2rem; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center;">
 
-<p role="status">Current count: @currentCount</p>
+    <!-- Header -->
+    <div style="text-align:center; margin-bottom:3rem;">
+        <div style="width:70px; height:70px; background:linear-gradient(135deg,#4facfe,#00f2fe); border-radius:20px; display:flex; align-items:center; justify-content:center; margin:0 auto 1.2rem; font-size:2rem;">
+            🖱️
+        </div>
+        <h1 style="color:white; font-size:2.2rem; font-weight:700; margin:0 0 0.4rem;">
+            Click Counter
+        </h1>
+        <p style="color:rgba(255,255,255,0.4); font-size:0.9rem; margin:0;">
+            Track your clicks and set manually
+        </p>
+    </div>
 
-<button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
+    <!-- Main Counter Display — ONE-WAY BINDING -->
+    <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:3rem 4rem; text-align:center; margin-bottom:2rem; min-width:320px;">
+
+        <p style="color:rgba(255,255,255,0.4); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.15em; margin:0 0 0.5rem;">
+            Total Clicks
+        </p>
+
+        <!-- ONE-WAY BINDING — only displays count -->
+        <p style="color:white; font-size:5rem; font-weight:700; margin:0 0 0.5rem; line-height:1; background:linear-gradient(135deg,#4facfe,#00f2fe); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+            @count
+        </p>
+
+        <p style="color:rgba(255,255,255,0.3); font-size:0.8rem; margin:0;">
+            @GetClickMessage()
+        </p>
+
+    </div>
+
+    <!-- Stats Row -->
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:2rem; min-width:320px;">
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:0.8rem 1rem; text-align:center;">
+            <p style="color:rgba(255,255,255,0.4); font-size:0.65rem; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 0.2rem;">Button Clicks</p>
+            <p style="color:#4facfe; font-size:1.4rem; font-weight:700; margin:0;">@buttonClickCount</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:0.8rem 1rem; text-align:center;">
+            <p style="color:rgba(255,255,255,0.4); font-size:0.65rem; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 0.2rem;">Manual Sets</p>
+            <p style="color:#f093fb; font-size:1.4rem; font-weight:700; margin:0;">@manualSetCount</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:0.8rem 1rem; text-align:center;">
+            <p style="color:rgba(255,255,255,0.4); font-size:0.65rem; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 0.2rem;">Last Manual</p>
+            <p style="color:#81c784; font-size:1.4rem; font-weight:700; margin:0;">@(lastManualValue == -1 ? "-" : lastManualValue.ToString())</p>
+        </div>
+    </div>
+
+    <!-- Click Button — @onclick EVENT HANDLING -->
+    <div style="margin-bottom:2rem; min-width:320px;">
+        <button @onclick="IncrementCount"
+                style="width:100%; padding:1.1rem; background:linear-gradient(135deg,#4facfe,#00f2fe); border:none; border-radius:14px; color:#0a0a1a; font-size:1.1rem; font-weight:700; cursor:pointer; letter-spacing:0.05em;">
+            👆 Click Me! (@count)
+        </button>
+    </div>
+
+    <!-- TWO-WAY BINDING Manual Input -->
+    <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:1.5rem; min-width:320px; margin-bottom:2rem;">
+
+        <p style="color:rgba(255,255,255,0.5); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 1rem;">
+            Set Count Manually — Two-Way Binding
+        </p>
+
+        <div style="display:flex; gap:0.8rem; margin-bottom:0.8rem;">
+            <!-- TWO-WAY BINDING on input -->
+            <input @bind="inputValue"
+                   @bind:event="oninput"
+                   type="number"
+                   min="0"
+                   placeholder="Enter a number"
+                   style="flex:1; padding:0.85rem 1rem; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:10px; color:white; font-size:1rem; outline:none; box-sizing:border-box;" />
+
+            <button @onclick="SetCount"
+                    style="padding:0.85rem 1.5rem; background:linear-gradient(135deg,#f093fb,#f5576c); border:none; border-radius:10px; color:white; font-size:0.95rem; font-weight:600; cursor:pointer; white-space:nowrap;">
+                Set →
+            </button>
+        </div>
+
+        <!-- Live two-way proof -->
+        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:0.8rem 1rem;">
+            <p style="color:rgba(255,255,255,0.3); font-size:0.75rem; margin:0;">
+                Two-way binding — inputValue = 
+                <span style="color:#f093fb; font-weight:600;">
+                    @(string.IsNullOrWhiteSpace(inputValue) ? "empty" : inputValue)
+                </span>
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Reset Button -->
+    <div style="min-width:320px;">
+        <button @onclick="ResetCount"
+                style="width:100%; padding:0.85rem; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.15); border-radius:14px; color:rgba(255,255,255,0.5); font-size:0.9rem; font-weight:600; cursor:pointer;">
+            🔄 Reset Counter
+        </button>
+    </div>
+
+</div>
 
 @code {
-    private int currentCount = 0;
+    // Main count variable
+    private int count = 0;
 
+    // TWO-WAY BINDING variable for input field
+    private string inputValue = string.Empty;
+
+    // Stats tracking
+    private int buttonClickCount = 0;
+    private int manualSetCount = 0;
+    private int lastManualValue = -1;
+
+    // @onclick EVENT — increments count
     private void IncrementCount()
     {
-        currentCount++;
+        count++;
+        buttonClickCount++;
+    }
+
+    // Sets count manually from TWO-WAY bound input
+    private void SetCount()
+    {
+        if (int.TryParse(inputValue, out int value) && value >= 0)
+        {
+            lastManualValue = count;
+            count = value;
+            manualSetCount++;
+            inputValue = string.Empty;
+        }
+    }
+
+    // Resets everything
+    private void ResetCount()
+    {
+        count = 0;
+        buttonClickCount = 0;
+        manualSetCount = 0;
+        lastManualValue = -1;
+        inputValue = string.Empty;
+    }
+
+    // ONE-WAY — fun message based on count
+    private string GetClickMessage()
+    {
+        return count switch
+        {
+            0 => "No clicks yet — press the button!",
+            < 5 => "Just getting started...",
+            < 10 => "Keep going!",
+            < 20 => "You're on fire! 🔥",
+            < 50 => "Incredible! 💪",
+            _ => "Unstoppable! 🚀"
+        };
     }
 }
