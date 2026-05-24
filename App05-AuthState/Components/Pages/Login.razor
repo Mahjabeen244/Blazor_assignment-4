@@ -1,7 +1,6 @@
 @page "/"
 @rendermode InteractiveServer
 @layout EmptyLayout
-@using App05_AuthState.Services
 @inject AuthenticationStateService AuthService
 
 <PageTitle>Login</PageTitle>
@@ -20,7 +19,7 @@
         </p>
     </div>
 
-    <!-- Status Card -->
+
     <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:2rem; min-width:380px; margin-bottom:1.5rem; text-align:center;">
 
         <div style="width:60px; height:60px; background:@(AuthService.IsAuthenticated ? "rgba(79,195,127,0.2)" : "rgba(245,87,108,0.2)"); border:2px solid @(AuthService.IsAuthenticated ? "#81c784" : "#f5576c"); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; font-size:1.5rem;">
@@ -44,7 +43,6 @@
 
     </div>
 
-    <!-- Login Form -->
     @if (!AuthService.IsAuthenticated)
     {
         <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:1.5rem; min-width:380px; margin-bottom:1.5rem;">
@@ -52,8 +50,6 @@
             <label style="display:block; color:rgba(255,255,255,0.5); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.6rem;">
                 Username
             </label>
-
-            <!-- TWO-WAY BINDING -->
             <input @bind="username"
                    @bind:event="oninput"
                    placeholder="Enter your username"
@@ -76,7 +72,7 @@
         </div>
     }
 
-    <!-- Navigation to UserProfile -->
+   
     <div style="min-width:380px;">
         <a href="/userprofile"
            style="display:block; width:100%; padding:0.9rem; background:rgba(79,195,127,0.1); border:1px solid rgba(79,195,127,0.3); border-radius:10px; color:#81c784; font-size:1rem; font-weight:600; cursor:pointer; text-align:center; text-decoration:none; box-sizing:border-box;">
@@ -91,7 +87,6 @@
 
     protected override void OnInitialized()
     {
-        // Subscribe to state changes to re-render component
         AuthService.OnStateChanged += StateHasChanged;
     }
 
