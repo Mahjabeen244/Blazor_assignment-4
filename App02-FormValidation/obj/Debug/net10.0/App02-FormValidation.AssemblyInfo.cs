@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("App02-FormValidation")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a9ec8c14c4e87ca14b6e986ac48999e3a500950c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9249d1d605508c9c3a79f30d963e3affd8d810b4")]
 [assembly: System.Reflection.AssemblyProductAttribute("App02-FormValidation")]
 [assembly: System.Reflection.AssemblyTitleAttribute("App02-FormValidation")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
