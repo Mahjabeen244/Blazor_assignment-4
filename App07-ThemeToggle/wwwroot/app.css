@@ -58,3 +58,71 @@ h1:focus {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
     text-align: start;
 }
+
+/* ── Light Theme ── */
+body.light {
+    background-color: #f0f4f8;
+    color: #1a202c;
+    transition: all 0.3s ease;
+}
+
+body.light .theme-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #1a202c;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+body.light .theme-toggle-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+}
+
+body.light .theme-info-box {
+    background: #edf2f7;
+    border: 1px solid #e2e8f0;
+    color: #4a5568;
+}
+
+body.light .theme-label {
+    color: #4a5568;
+}
+
+body.light .theme-title {
+    color: #1a202c;
+}
+
+/* ── Dark Theme ── */
+body.dark {
+    background-color: #0a0a1a;
+    color: #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+body.dark .theme-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #e2e8f0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+body.dark .theme-toggle-btn {
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    color: white;
+    border: none;
+}
+
+body.dark .theme-info-box {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.5);
+}
+
+body.dark .theme-label {
+    color: rgba(255,255,255,0.4);
+}
+
+body.dark .theme-title {
+    color: white;
+}
