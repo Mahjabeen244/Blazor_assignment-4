@@ -1,0 +1,30 @@
+namespace App05_AuthState.Services
+{
+    public class AuthenticationStateService
+    {
+        // Tracks authentication status
+        public bool IsAuthenticated { get; private set; } = false;
+
+        // Username of logged in user
+        public string Username { get; private set; } = string.Empty;
+
+        // Event to notify components when state changes
+        public event Action? OnStateChanged;
+
+        public void LogIn(string username)
+        {
+            IsAuthenticated = true;
+            Username = username;
+            NotifyStateChanged();
+        }
+
+        public void LogOut()
+        {
+            IsAuthenticated = false;
+            Username = string.Empty;
+            NotifyStateChanged();
+        }
+
+        private void NotifyStateChanged() => OnStateChanged?.Invoke();
+    }
+}

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("App05-AuthState")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+776ac69105b9919d2e23fe848ca11f0cfe1b4150")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+98d5939a6d6b71d034532367637bc4c285691afd")]
 [assembly: System.Reflection.AssemblyProductAttribute("App05-AuthState")]
 [assembly: System.Reflection.AssemblyTitleAttribute("App05-AuthState")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
