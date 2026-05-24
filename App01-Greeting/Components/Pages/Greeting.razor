@@ -1,54 +1,59 @@
 @page "/greeting"
+@page "/"
 @rendermode InteractiveServer
+@layout Emptylayout
 
 <PageTitle>Greeting</PageTitle>
 
-<div class="greeting-wrapper">
-    <div class="greeting-card">
+<div style="min-height:100vh; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); font-family: 'Segoe UI', sans-serif;">
 
-        <div class="quill-icon">✦</div>
-        <h1 class="brand-title">Welcome</h1>
-        <p class="brand-subtitle">Enter your name and receive a personal greeting</p>
+    <div style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 3rem 3.5rem; max-width: 500px; width: 90%; text-align: center; box-shadow: 0 25px 50px rgba(0,0,0,0.4);">
 
-        <div class="input-group">
-            <label class="input-label">Your Name</label>
+        <div style="width:70px; height:70px; background: linear-gradient(135deg, #e94560, #0f3460); border-radius:50%; display:flex; align-items:center; justify-content:center; margin: 0 auto 1.5rem; font-size:1.8rem;">
+            👋
+        </div>
+        <h1 style="color:white; font-size:2rem; font-weight:700; margin:0 0 0.5rem; letter-spacing:0.05em;">
+            Welcome
+        </h1>
+        <p style="color:rgba(255,255,255,0.5); font-size:0.9rem; margin:0 0 2rem;">
+            Enter your name to receive a personal greeting
+        </p>
 
-            <input class="name-input"
-                   @bind="userName"
+        <!-- Input -->
+        <div style="text-align:left; margin-bottom:1.5rem;">
+            <label style="display:block; color:rgba(255,255,255,0.6); font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.5rem;">
+                Your Name
+            </label>
+            <input @bind="userName"
                    @bind:event="oninput"
-                   placeholder="e.g. Mahjabeen" />
+                   placeholder="e.g. Mahjabeen"
+                   style="width:100%; padding:0.85rem 1rem; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:10px; color:white; font-size:1rem; outline:none; box-sizing:border-box;" />
         </div>
 
+        <!-- Greeting Display -->
         @if (!string.IsNullOrWhiteSpace(userName))
         {
-            <div class="greeting-display animated">
-                <span class="greeting-line">@greetingMessage</span>
-                <span class="greeting-sub">We're glad you're here 🌿</span>
+            <div style="background: linear-gradient(135deg, rgba(233,69,96,0.2), rgba(15,52,96,0.3)); border:1px solid rgba(233,69,96,0.3); border-radius:12px; padding:1.5rem; margin-bottom:1.5rem;">
+                <p style="color:white; font-size:1.6rem; font-weight:600; margin:0 0 0.3rem;">
+                    Hello, @userName! 🎉
+                </p>
+                <p style="color:rgba(255,255,255,0.5); font-size:0.85rem; margin:0;">
+                    We're glad you're here
+                </p>
             </div>
         }
         else
         {
-            <div class="greeting-placeholder">
-                <span>Your greeting will appear here...</span>
+            <div style="border:1px dashed rgba(255,255,255,0.15); border-radius:12px; padding:1.5rem; margin-bottom:1.5rem;">
+                <p style="color:rgba(255,255,255,0.3); font-size:0.9rem; font-style:italic; margin:0;">
+                    Your greeting will appear here...
+                </p>
             </div>
         }
 
-         <div class="binding-info">
-         <div class="badge">
-        <span class="dot two-way"></span>
-        Two-way binding — <code>@@bind</code> on input
-        </div>
-         <div class="badge">
-        <span class="dot one-way"></span>
-        One-way binding — <code>@@greetingMessage</code> display
     </div>
-     </div>
-        </div>
+</div>
 
-    </div>
-
-@code {    private string userName = "";
-
-    private string greetingMessage =>
-        $"Hello, {userName}!";
+@code {
+    private string userName = string.Empty;
 }
