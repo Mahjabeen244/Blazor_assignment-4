@@ -1,0 +1,54 @@
+@page "/greeting"
+@rendermode InteractiveServer
+
+<PageTitle>Greeting</PageTitle>
+
+<div class="greeting-wrapper">
+    <div class="greeting-card">
+
+        <div class="quill-icon">✦</div>
+        <h1 class="brand-title">Welcome</h1>
+        <p class="brand-subtitle">Enter your name and receive a personal greeting</p>
+
+        <div class="input-group">
+            <label class="input-label">Your Name</label>
+
+            <input class="name-input"
+                   @bind="userName"
+                   @bind:event="oninput"
+                   placeholder="e.g. Mahjabeen" />
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(userName))
+        {
+            <div class="greeting-display animated">
+                <span class="greeting-line">@greetingMessage</span>
+                <span class="greeting-sub">We're glad you're here 🌿</span>
+            </div>
+        }
+        else
+        {
+            <div class="greeting-placeholder">
+                <span>Your greeting will appear here...</span>
+            </div>
+        }
+
+        <div class="binding-info">
+            <div class="badge">
+                <span class="dot two-way"></span>
+                Two-way binding — <code>@bind</code> on input
+            </div>
+            <div class="badge">
+                <span class="dot one-way"></span>
+                One-way binding — <code>@greetingMessage</code> display
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@code {    private string userName = "";
+
+    private string greetingMessage =>
+        $"Hello, {userName}!";
+}
