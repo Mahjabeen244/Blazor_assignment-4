@@ -1,10 +1,17 @@
 using App06_NotificationService.Components;
+using App06_NotificationService.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+// Register NotificationConfig as singleton
+builder.Services.AddSingleton<NotificationConfig>();
+
+// Register NotificationService — injects NotificationConfig
+builder.Services.AddSingleton<NotificationService>();
 
 var app = builder.Build();
 
