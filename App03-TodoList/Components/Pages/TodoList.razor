@@ -83,23 +83,20 @@
 {
     <div style="background:rgba(255,255,255,0.05); border:1px solid @(task.IsDone ? "rgba(79,195,127,0.3)" : "rgba(255,255,255,0.1)"); border-radius:14px; padding:1rem 1.2rem; display:flex; align-items:center; gap:1rem; opacity:@(task.IsDone ? "0.7" : "1");">
 
-        <!-- Big Visible Checkbox Button -->
         <button @onclick="() => ToggleTask(task)"
                 style="width:28px; height:28px; border-radius:50%; border:2px solid @(task.IsDone ? "#81c784" : "rgba(255,255,255,0.4)"); background:@(task.IsDone ? "#81c784" : "transparent"); color:white; font-size:0.9rem; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
             @(task.IsDone ? "✓" : "")
         </button>
 
-        <!-- ONE-WAY BINDING — task text -->
         <span style="flex:1; font-size:0.95rem; text-decoration:@(task.IsDone ? "line-through" : "none"); color:@(task.IsDone ? "rgba(255,255,255,0.4)" : "white");">
             @task.Text
         </span>
 
-        <!-- Task Number Badge -->
         <span style="background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.3); font-size:0.72rem; padding:0.2rem 0.6rem; border-radius:20px;">
             #@(tasks.IndexOf(task) + 1)
         </span>
 
-        <!-- Pending / Completed Status Badge -->
+
         <span style="background:@(task.IsDone ? "rgba(79,195,127,0.15)" : "rgba(245,87,108,0.15)");
                      border:1px solid @(task.IsDone ? "rgba(79,195,127,0.4)" : "rgba(245,87,108,0.4)");
                      color:@(task.IsDone ? "#81c784" : "#f5576c");
