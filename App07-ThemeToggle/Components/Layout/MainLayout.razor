@@ -1,23 +1,22 @@
 ﻿@inherits LayoutComponentBase
+@inject IJSRuntime JS
 
 <div class="page">
-    <div class="sidebar">
-        <NavMenu />
-    </div>
-
-    <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
-        </div>
-
-        <article class="content px-4">
-            @Body
-        </article>
-    </main>
+    @Body
 </div>
 
-<div id="blazor-error-ui" data-nosnippet>
-    An unhandled error has occurred.
-    <a href="." class="reload">Reload</a>
-    <span class="dismiss">🗙</span>
-</div>
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            // Load theme from localStorage on page load
+            var savedTheme = await JS.InvokeAsync<string>(
+                "localStorage.getItem", "theme");
+
+            // Apply saved theme or default to dark
+            var theme = string.IsNullOrEmpty(savedTheme) ? "dark" : savedTheme;
+            await JS.InvokeVoidAsync("document.body.setAttribute", "class", theme);
+        }
+    }
+}
