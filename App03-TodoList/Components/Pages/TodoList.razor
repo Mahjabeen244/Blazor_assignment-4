@@ -1,0 +1,177 @@
+@page "/"
+@rendermode InteractiveServer
+@layout EmptyLayout
+
+<PageTitle>Todo List</PageTitle>
+
+<div style="min-height:100vh; width:100%; background: linear-gradient(160deg, #0f0c29, #302b63, #24243e); font-family: 'Segoe UI', sans-serif; padding: 3rem 2rem; box-sizing:border-box;">
+
+    <!-- Header -->
+    <div style="max-width:750px; margin: 0 auto 3rem;">
+        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:0.5rem;">
+            <div style="width:50px; height:50px; background:linear-gradient(135deg,#f093fb,#f5576c); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.5rem;">
+                ✓
+            </div>
+            <div>
+                <h1 style="color:white; font-size:2rem; font-weight:700; margin:0; letter-spacing:0.03em;">
+                    My Task Board
+                </h1>
+                <p style="color:rgba(255,255,255,0.4); font-size:0.85rem; margin:0;">
+                    Stay organized, stay productive
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div style="max-width:750px; margin: 0 auto 2rem; display:grid; grid-template-columns:repeat(3,1fr); gap:1rem;">
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:1rem 1.2rem;">
+            <p style="color:rgba(255,255,255,0.4); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 0.3rem;">Total Tasks</p>
+            <p style="color:white; font-size:1.8rem; font-weight:700; margin:0;">@tasks.Count</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:1rem 1.2rem;">
+            <p style="color:rgba(255,255,255,0.4); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 0.3rem;">Completed</p>
+            <p style="color:#4fc3f7; font-size:1.8rem; font-weight:700; margin:0;">@tasks.Count(t => t.IsDone)</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:1rem 1.2rem;">
+            <p style="color:rgba(255,255,255,0.4); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 0.3rem;">Remaining</p>
+            <p style="color:#f5576c; font-size:1.8rem; font-weight:700; margin:0;">@tasks.Count(t => !t.IsDone)</p>
+        </div>
+    </div>
+
+    <!-- Input Area -->
+    <div style="max-width:750px; margin: 0 auto 2rem; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:1.5rem;">
+
+        <label style="display:block; color:rgba(255,255,255,0.5); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.6rem;">
+            Add New Task
+        </label>
+
+        <div style="display:flex; gap:0.8rem;">
+            <!-- TWO-WAY BINDING -->
+            <input @bind="newTask"
+                   @bind:event="oninput"
+                   @onkeypress="HandleKeyPress"
+                   placeholder="What needs to be done?"
+                   style="flex:1; padding:0.85rem 1rem; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:10px; color:white; font-size:0.95rem; outline:none; box-sizing:border-box;" />
+
+            <button @onclick="AddTask"
+                    style="padding:0.85rem 1.5rem; background:linear-gradient(135deg,#f093fb,#f5576c); border:none; border-radius:10px; color:white; font-size:0.95rem; font-weight:600; cursor:pointer; white-space:nowrap;">
+                + Add
+            </button>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(newTask))
+        {
+            <p style="color:rgba(255,255,255,0.3); font-size:0.75rem; margin:0.5rem 0 0;">
+                Press Enter or click Add — Two-way binding: typing "@newTask"
+            </p>
+        }
+
+    </div>
+
+    <!-- Task List -->
+    <div style="max-width:750px; margin: 0 auto 1.5rem;">
+
+        @if (tasks.Count == 0)
+        {
+            <div style="text-align:center; padding:4rem 2rem; background:rgba(255,255,255,0.03); border:1px dashed rgba(255,255,255,0.1); border-radius:18px;">
+                <p style="font-size:2.5rem; margin:0 0 1rem;">📋</p>
+                <p style="color:rgba(255,255,255,0.3); font-size:1rem; margin:0;">
+                    No tasks yet. Add one above!
+                </p>
+            </div>
+        }
+        else
+        {
+            <div style="display:flex; flex-direction:column; gap:0.8rem;">
+                @foreach (var task in tasks)
+                {
+                    <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,@(task.IsDone ? "0.05" : "0.1")); border-radius:14px; padding:1rem 1.2rem; display:flex; align-items:center; gap:1rem; opacity:@(task.IsDone ? "0.6" : "1");">
+
+                        <!-- Checkbox -->
+                        <input type="checkbox"
+                               checked="@task.IsDone"
+                               @onchange="() => ToggleTask(task)"
+                               style="width:18px; height:18px; cursor:pointer; accent-color:#f093fb;" />
+
+                        <!-- ONE-WAY BINDING — displays task text -->
+                        <span style="flex:1; color:white; font-size:0.95rem; text-decoration:@(task.IsDone ? "line-through" : "none"); color:@(task.IsDone ? "rgba(255,255,255,0.4)" : "white");">
+                            @task.Text
+                        </span>
+
+                        <!-- Task Number Badge -->
+                        <span style="background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.3); font-size:0.72rem; padding:0.2rem 0.6rem; border-radius:20px;">
+                            #@(tasks.IndexOf(task) + 1)
+                        </span>
+
+                        <!-- Delete Button -->
+                        <button @onclick="() => DeleteTask(task)"
+                                style="background:rgba(245,87,108,0.15); border:1px solid rgba(245,87,108,0.3); border-radius:8px; color:#f5576c; font-size:0.8rem; padding:0.3rem 0.7rem; cursor:pointer;">
+                            ✕
+                        </button>
+
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- Clear All Button -->
+    @if (tasks.Count > 0)
+    {
+        <div style="max-width:750px; margin: 0 auto; display:flex; justify-content:flex-end;">
+            <button @onclick="ClearAll"
+                    style="padding:0.75rem 1.5rem; background:rgba(245,87,108,0.15); border:1px solid rgba(245,87,108,0.3); border-radius:10px; color:#f5576c; font-size:0.85rem; font-weight:600; cursor:pointer;">
+                🗑 Clear All Tasks
+            </button>
+        </div>
+    }
+
+</div>
+
+@code {
+    // TWO-WAY BINDING variable
+    private string newTask = string.Empty;
+
+    // Task list — ONE-WAY displayed in UI
+    private List<TaskItem> tasks = new List<TaskItem>();
+
+    private void AddTask()
+    {
+        if (!string.IsNullOrWhiteSpace(newTask))
+        {
+            tasks.Add(new TaskItem { Text = newTask.Trim() });
+            newTask = string.Empty; // clears input after adding
+        }
+    }
+
+    private void HandleKeyPress(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            AddTask();
+        }
+    }
+
+    private void ToggleTask(TaskItem task)
+    {
+        task.IsDone = !task.IsDone;
+    }
+
+    private void DeleteTask(TaskItem task)
+    {
+        tasks.Remove(task);
+    }
+
+    // Clears all tasks
+    private void ClearAll()
+    {
+        tasks.Clear();
+    }
+
+    public class TaskItem
+    {
+        public string Text { get; set; } = string.Empty;
+        public bool IsDone { get; set; } = false;
+    }
+}
