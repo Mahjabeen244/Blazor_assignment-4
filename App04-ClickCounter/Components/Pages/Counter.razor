@@ -6,7 +6,6 @@
 
 <div style="min-height:100vh; width:100%; background: linear-gradient(160deg, #0a0a1a, #1a1035, #0d2137); font-family: 'Segoe UI', sans-serif; padding: 3rem 2rem; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center;">
 
-    <!-- Header -->
     <div style="text-align:center; margin-bottom:3rem;">
         <div style="width:70px; height:70px; background:linear-gradient(135deg,#4facfe,#00f2fe); border-radius:20px; display:flex; align-items:center; justify-content:center; margin:0 auto 1.2rem; font-size:2rem;">
             🖱️
@@ -19,14 +18,13 @@
         </p>
     </div>
 
-    <!-- Main Counter Display — ONE-WAY BINDING -->
     <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:3rem 4rem; text-align:center; margin-bottom:2rem; min-width:320px;">
 
         <p style="color:rgba(255,255,255,0.4); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.15em; margin:0 0 0.5rem;">
             Total Clicks
         </p>
 
-        <!-- ONE-WAY BINDING — only displays count -->
+     
         <p style="color:white; font-size:5rem; font-weight:700; margin:0 0 0.5rem; line-height:1; background:linear-gradient(135deg,#4facfe,#00f2fe); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
             @count
         </p>
@@ -37,7 +35,7 @@
 
     </div>
 
-    <!-- Stats Row -->
+ 
     <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:2rem; min-width:320px;">
         <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:0.8rem 1rem; text-align:center;">
             <p style="color:rgba(255,255,255,0.4); font-size:0.65rem; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 0.2rem;">Button Clicks</p>
@@ -53,7 +51,7 @@
         </div>
     </div>
 
-    <!-- Click Button — @onclick EVENT HANDLING -->
+
     <div style="margin-bottom:2rem; min-width:320px;">
         <button @onclick="IncrementCount"
                 style="width:100%; padding:1.1rem; background:linear-gradient(135deg,#4facfe,#00f2fe); border:none; border-radius:14px; color:#0a0a1a; font-size:1.1rem; font-weight:700; cursor:pointer; letter-spacing:0.05em;">
@@ -61,7 +59,6 @@
         </button>
     </div>
 
-    <!-- TWO-WAY BINDING Manual Input -->
     <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:1.5rem; min-width:320px; margin-bottom:2rem;">
 
         <p style="color:rgba(255,255,255,0.5); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 1rem;">
@@ -69,7 +66,7 @@
         </p>
 
         <div style="display:flex; gap:0.8rem; margin-bottom:0.8rem;">
-            <!-- TWO-WAY BINDING on input -->
+        
             <input @bind="inputValue"
                    @bind:event="oninput"
                    type="number"
@@ -83,7 +80,7 @@
             </button>
         </div>
 
-        <!-- Live two-way proof -->
+        
         <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:0.8rem 1rem;">
             <p style="color:rgba(255,255,255,0.3); font-size:0.75rem; margin:0;">
                 Two-way binding — inputValue = 
@@ -95,7 +92,7 @@
 
     </div>
 
-    <!-- Reset Button -->
+
     <div style="min-width:320px;">
         <button @onclick="ResetCount"
                 style="width:100%; padding:0.85rem; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.15); border-radius:14px; color:rgba(255,255,255,0.5); font-size:0.9rem; font-weight:600; cursor:pointer;">
@@ -106,26 +103,25 @@
 </div>
 
 @code {
-    // Main count variable
+
     private int count = 0;
 
-    // TWO-WAY BINDING variable for input field
+ 
     private string inputValue = string.Empty;
 
-    // Stats tracking
+
     private int buttonClickCount = 0;
     private int manualSetCount = 0;
     private int lastManualValue = -1;
 
-    // @onclick EVENT — increments count
+   
     private void IncrementCount()
     {
         count++;
         buttonClickCount++;
     }
 
-    // Sets count manually from TWO-WAY bound input
-    private void SetCount()
+       private void SetCount()
     {
         if (int.TryParse(inputValue, out int value) && value >= 0)
         {
@@ -136,7 +132,7 @@
         }
     }
 
-    // Resets everything
+    
     private void ResetCount()
     {
         count = 0;
@@ -145,8 +141,6 @@
         lastManualValue = -1;
         inputValue = string.Empty;
     }
-
-    // ONE-WAY — fun message based on count
     private string GetClickMessage()
     {
         return count switch

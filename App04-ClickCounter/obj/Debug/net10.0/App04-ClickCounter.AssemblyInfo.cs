@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("App04-ClickCounter")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7916fe39999a4bb461afc31fd5573a4316d2b383")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+776ac69105b9919d2e23fe848ca11f0cfe1b4150")]
 [assembly: System.Reflection.AssemblyProductAttribute("App04-ClickCounter")]
 [assembly: System.Reflection.AssemblyTitleAttribute("App04-ClickCounter")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
