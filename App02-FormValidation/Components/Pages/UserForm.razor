@@ -1,0 +1,122 @@
+@page "/userform"
+@page "/"
+@rendermode InteractiveServer
+@layout EmptyLayout
+@using App02_FormValidation.Components.Models
+
+<PageTitle>Registration Form</PageTitle>
+
+<div style="min-height:100vh; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); font-family: 'Segoe UI', sans-serif; padding: 2rem;">
+
+    <div style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 3rem 3.5rem; max-width: 520px; width: 90%; box-shadow: 0 25px 50px rgba(0,0,0,0.4);">
+
+        @if (!isSubmitted)
+        {
+
+            <div style="width:70px; height:70px; background: linear-gradient(135deg, #e94560, #0f3460); border-radius:50%; display:flex; align-items:center; justify-content:center; margin: 0 auto 1.5rem; font-size:1.8rem; text-align:center;">
+                📋
+            </div>
+
+            <h1 style="color:white; font-size:2rem; font-weight:700; margin:0 0 0.4rem; text-align:center;">
+                Register
+            </h1>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.85rem; text-align:center; margin:0 0 2rem;">
+                Fill in your details below to continue
+            </p>
+
+            <EditForm Model="formModel" OnValidSubmit="HandleValidSubmit">
+                <DataAnnotationsValidator />
+                <div style="margin-bottom:1.2rem;">
+                    <label style="display:block; color:rgba(255,255,255,0.6); font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.5rem;">
+                        First Name
+                    </label>
+                    <InputText @bind-Value="formModel.FirstName"
+                               placeholder="e.g. Mahjabeen"
+                               style="width:100%; padding:0.85rem 1rem; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:10px; color:white; font-size:1rem; outline:none; box-sizing:border-box;" />
+                    <ValidationMessage For="@(() => formModel.FirstName)"
+                                       style="color:#e94560; font-size:0.78rem; margin-top:0.3rem; display:block;" />
+                </div>
+
+                <div style="margin-bottom:1.2rem;">
+                    <label style="display:block; color:rgba(255,255,255,0.6); font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.5rem;">
+                        Last Name
+                    </label>
+                    <InputText @bind-Value="formModel.LastName"
+                               placeholder="e.g. Ahmed"
+                               style="width:100%; padding:0.85rem 1rem; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:10px; color:white; font-size:1rem; outline:none; box-sizing:border-box;" />
+                    <ValidationMessage For="@(() => formModel.LastName)"
+                                       style="color:#e94560; font-size:0.78rem; margin-top:0.3rem; display:block;" />
+                </div>
+
+                <div style="margin-bottom:2rem;">
+                    <label style="display:block; color:rgba(255,255,255,0.6); font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.5rem;">
+                        Email Address
+                    </label>
+                    <InputText @bind-Value="formModel.Email"
+                               placeholder="e.g. mahi@example.com"
+                               style="width:100%; padding:0.85rem 1rem; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:10px; color:white; font-size:1rem; outline:none; box-sizing:border-box;" />
+                    <ValidationMessage For="@(() => formModel.Email)"
+                                       style="color:#e94560; font-size:0.78rem; margin-top:0.3rem; display:block;" />
+                </div>
+
+                <button type="submit"
+                        style="width:100%; padding:0.9rem; background: linear-gradient(135deg, #e94560, #c62a47); border:none; border-radius:10px; color:white; font-size:1rem; font-weight:600; cursor:pointer; letter-spacing:0.05em;">
+                    Submit Registration →
+                </button>
+
+            </EditForm>
+        }
+        else
+        {
+
+            <div style="text-align:center;">
+                <div style="width:80px; height:80px; background: linear-gradient(135deg, #4caf50, #2e7d32); border-radius:50%; display:flex; align-items:center; justify-content:center; margin: 0 auto 1.5rem; font-size:2.2rem;">
+                    ✅
+                </div>
+                <h2 style="color:white; font-size:1.8rem; font-weight:700; margin:0 0 0.5rem;">
+                    Registration Successful!
+                </h2>
+                <p style="color:rgba(255,255,255,0.5); font-size:0.9rem; margin:0 0 2rem;">
+                    Welcome aboard, @formModel.FirstName @formModel.LastName!
+                </p>
+
+                <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:1.2rem; text-align:left; margin-bottom:2rem;">
+                    <div style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid rgba(255,255,255,0.08);">
+                        <span style="color:rgba(255,255,255,0.4); font-size:0.82rem;">First Name</span>
+                        <span style="color:white; font-size:0.82rem; font-weight:600;">@formModel.FirstName</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid rgba(255,255,255,0.08);">
+                        <span style="color:rgba(255,255,255,0.4); font-size:0.82rem;">Last Name</span>
+                        <span style="color:white; font-size:0.82rem; font-weight:600;">@formModel.LastName</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; padding:0.5rem 0;">
+                        <span style="color:rgba(255,255,255,0.4); font-size:0.82rem;">Email</span>
+                        <span style="color:#4fc3f7; font-size:0.82rem; font-weight:600;">@formModel.Email</span>
+                    </div>
+                </div>
+ 
+                <button @onclick="ResetForm"
+                        style="width:100%; padding:0.9rem; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:10px; color:white; font-size:0.95rem; font-weight:600; cursor:pointer;">
+                    ← Register Another
+                </button>
+            </div>
+        }
+
+    </div>
+</div>
+
+@code {
+    private UserFormModel formModel = new UserFormModel();
+    private bool isSubmitted = false;
+
+    private void HandleValidSubmit()
+    {
+        isSubmitted = true;
+    }
+
+    private void ResetForm()
+    {
+        formModel = new UserFormModel();
+        isSubmitted = false;
+    }
+}
