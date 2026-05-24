@@ -1,0 +1,171 @@
+@page "/notifications"
+@rendermode InteractiveServer
+@layout EmptyLayout
+@inject NotificationService NotifService
+@inject NotificationConfig Config
+
+<PageTitle>Notifications</PageTitle>
+
+<div style="min-height:100vh; width:100%; background:linear-gradient(160deg,#0a0a1a,#1a1035,#0d2137); font-family:'Segoe UI',sans-serif; padding:3rem 2rem; box-sizing:border-box;">
+
+    <!-- Header -->
+    <div style="max-width:700px; margin:0 auto 2rem;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+            <div style="display:flex; align-items:center; gap:1rem;">
+                <div style="width:50px; height:50px; background:linear-gradient(135deg,#4facfe,#00f2fe); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.5rem;">
+                    🔔
+                </div>
+                <div>
+                    <h1 style="color:white; font-size:2rem; font-weight:700; margin:0;">
+                        Notifications
+                    </h1>
+                    <p style="color:rgba(255,255,255,0.4); font-size:0.82rem; margin:0;">
+                        Style: <span style="color:#4facfe; font-weight:600;">@Config.NotificationStyle</span> |
+                        Count: <span style="color:#f093fb; font-weight:600;">@Config.DefaultNumberOfNotifications</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Style Toggle Buttons -->
+            <div style="display:flex; gap:0.5rem;">
+                <button @onclick='async () => await ToggleStyle("Compact")'
+                        style="padding:0.5rem 1.2rem; background:@(Config.NotificationStyle == "Compact" ? "linear-gradient(135deg,#f093fb,#f5576c)" : "rgba(255,255,255,0.05)"); border:1px solid rgba(255,255,255,0.1); border-radius:8px; color:white; font-size:0.82rem; font-weight:600; cursor:pointer;">
+                    📦 Compact
+                </button>
+                <button @onclick='async () => await ToggleStyle("Detailed")'
+                        style="padding:0.5rem 1.2rem; background:@(Config.NotificationStyle == "Detailed" ? "linear-gradient(135deg,#4facfe,#00f2fe)" : "rgba(255,255,255,0.05)"); border:1px solid rgba(255,255,255,0.1); border-radius:8px; color:@(Config.NotificationStyle == "Detailed" ? "#0a0a1a" : "white"); font-size:0.82rem; font-weight:600; cursor:pointer;">
+                    📋 Detailed
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading State -->
+    @if (isLoading)
+    {
+        <div style="max-width:700px; margin:0 auto; text-align:center; padding:4rem;">
+            <div style="font-size:2.5rem; margin-bottom:1rem;">⏳</div>
+            <p style="color:rgba(255,255,255,0.4); font-size:1rem;">Loading notifications...</p>
+        </div>
+    }
+    else if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div style="max-width:700px; margin:0 auto; text-align:center; padding:4rem;">
+            <p style="color:#f5576c;">Error: @errorMessage</p>
+        </div>
+    }
+    else if (notifications.Count == 0)
+    {
+        <div style="max-width:700px; margin:0 auto; text-align:center; padding:4rem; background:rgba(255,255,255,0.03); border:1px dashed rgba(255,255,255,0.1); border-radius:18px;">
+            <p style="font-size:2.5rem; margin:0 0 1rem;">🔕</p>
+            <p style="color:rgba(255,255,255,0.3); font-size:1rem; margin:0;">No notifications found</p>
+        </div>
+    }
+    else
+    {
+        <!-- Notifications List -->
+        <div style="max-width:700px; margin:0 auto 2rem; display:flex; flex-direction:column; gap:@(Config.NotificationStyle == "Compact" ? "0.5rem" : "1rem");">
+
+            @foreach (var notification in notifications)
+            {
+                @if (Config.NotificationStyle == "Compact")
+                {
+                    <!-- COMPACT VIEW — one line per notification -->
+                    <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:0.75rem 1rem; display:flex; align-items:center; gap:0.8rem;">
+
+                        <span style="font-size:1.3rem; flex-shrink:0;">@notification.Icon</span>
+
+                        <span style="color:white; font-size:0.9rem; font-weight:500; flex:1;">
+                            @notification.Title
+                        </span>
+
+                        <span style="color:rgba(255,255,255,0.3); font-size:0.75rem; white-space:nowrap;">
+                            @notification.Time
+                        </span>
+
+                    </div>
+                }
+                else
+                {
+                    <!-- DETAILED VIEW — full card with description -->
+                    <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:1.2rem 1.5rem; display:flex; align-items:flex-start; gap:1rem;">
+
+                        <!-- Icon Box -->
+                        <div style="width:48px; height:48px; background:rgba(255,255,255,0.08); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0;">
+                            @notification.Icon
+                        </div>
+
+                        <!-- Content -->
+                        <div style="flex:1;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                                <p style="color:white; font-size:0.95rem; font-weight:600; margin:0;">
+                                    @notification.Title
+                                </p>
+                                <span style="color:rgba(255,255,255,0.3); font-size:0.75rem; white-space:nowrap; margin-left:1rem;">
+                                    @notification.Time
+                                </span>
+                            </div>
+                            <p style="color:rgba(255,255,255,0.5); font-size:0.82rem; margin:0 0 0.5rem;">
+                                @notification.Description
+                            </p>
+                            <!-- Type Badge -->
+                            <span style="background:rgba(79,195,127,0.15); border:1px solid rgba(79,195,127,0.3); color:#81c784; font-size:0.68rem; padding:0.2rem 0.6rem; border-radius:20px;">
+                                @notification.Type
+                            </span>
+                        </div>
+
+                    </div>
+                }
+            }
+
+        </div>
+    }
+
+    <!-- Back to Settings -->
+    <div style="max-width:700px; margin:0 auto;">
+        <a href="/"
+           style="display:block; width:100%; padding:0.9rem; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.15); border-radius:12px; color:rgba(255,255,255,0.5); font-size:1rem; font-weight:600; text-align:center; text-decoration:none; box-sizing:border-box;">
+            ⚙ Back to Settings
+        </a>
+    </div>
+
+</div>
+
+@code {
+    private List<NotificationItem> notifications = new();
+    private bool isLoading = true;
+    private string errorMessage = string.Empty;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await LoadNotifications();
+            StateHasChanged();
+        }
+    }
+
+    private async Task LoadNotifications()
+    {
+        try
+        {
+            isLoading = true;
+            StateHasChanged();
+            notifications = await NotifService.GetNotificationsAsync(
+                Config.DefaultNumberOfNotifications);
+            isLoading = false;
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+            isLoading = false;
+        }
+    }
+
+    private async Task ToggleStyle(string style)
+    {
+        Config.NotificationStyle = style;
+        await LoadNotifications();
+        StateHasChanged();
+    }
+}
