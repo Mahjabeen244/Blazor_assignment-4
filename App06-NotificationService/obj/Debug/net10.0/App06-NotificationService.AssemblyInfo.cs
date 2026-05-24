@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("App06-NotificationService")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c92dc02a3b5d1a029958b56ea45750f9e2c4d5f9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fe4d6f79060415d5a0b8d9c7addead79bd67f411")]
 [assembly: System.Reflection.AssemblyProductAttribute("App06-NotificationService")]
 [assembly: System.Reflection.AssemblyTitleAttribute("App06-NotificationService")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
