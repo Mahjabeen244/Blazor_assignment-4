@@ -6,7 +6,6 @@
 
 <div style="min-height:100vh; width:100%; background: linear-gradient(160deg, #0f0c29, #302b63, #24243e); font-family: 'Segoe UI', sans-serif; padding: 3rem 2rem; box-sizing:border-box;">
 
-    <!-- Header -->
     <div style="max-width:750px; margin: 0 auto 3rem;">
         <div style="display:flex; align-items:center; gap:1rem; margin-bottom:0.5rem;">
             <div style="width:50px; height:50px; background:linear-gradient(135deg,#f093fb,#f5576c); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.5rem;">
@@ -34,7 +33,7 @@
             <p style="color:#4fc3f7; font-size:1.8rem; font-weight:700; margin:0;">@tasks.Count(t => t.IsDone)</p>
         </div>
         <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:1rem 1.2rem;">
-            <p style="color:rgba(255,255,255,0.4); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 0.3rem;">Remaining</p>
+            <p style="color:rgba(255,255,255,0.4); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 0.3rem;">Pending</p>
             <p style="color:#f5576c; font-size:1.8rem; font-weight:700; margin:0;">@tasks.Count(t => !t.IsDone)</p>
         </div>
     </div>
@@ -95,13 +94,25 @@
                                style="width:18px; height:18px; cursor:pointer; accent-color:#f093fb;" />
 
                         <!-- ONE-WAY BINDING — displays task text -->
-                        <span style="flex:1; color:white; font-size:0.95rem; text-decoration:@(task.IsDone ? "line-through" : "none"); color:@(task.IsDone ? "rgba(255,255,255,0.4)" : "white");">
+                        <span style="flex:1; font-size:0.95rem; text-decoration:@(task.IsDone ? "line-through" : "none"); color:@(task.IsDone ? "rgba(255,255,255,0.4)" : "white");">
                             @task.Text
                         </span>
 
                         <!-- Task Number Badge -->
                         <span style="background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.3); font-size:0.72rem; padding:0.2rem 0.6rem; border-radius:20px;">
                             #@(tasks.IndexOf(task) + 1)
+                        </span>
+
+                        <!-- Pending / Completed Status Badge -->
+                        <span style="background:@(task.IsDone ? "rgba(79,195,127,0.15)" : "rgba(245,87,108,0.15)");
+                                     border:1px solid @(task.IsDone ? "rgba(79,195,127,0.4)" : "rgba(245,87,108,0.4)");
+                                     color:@(task.IsDone ? "#81c784" : "#f5576c");
+                                     font-size:0.72rem;
+                                     padding:0.25rem 0.75rem;
+                                     border-radius:20px;
+                                     white-space:nowrap;
+                                     font-weight:600;">
+                            @(task.IsDone ? "✓ Completed" : "⏳ Pending")
                         </span>
 
                         <!-- Delete Button -->
@@ -141,7 +152,7 @@
         if (!string.IsNullOrWhiteSpace(newTask))
         {
             tasks.Add(new TaskItem { Text = newTask.Trim() });
-            newTask = string.Empty; // clears input after adding
+            newTask = string.Empty;
         }
     }
 
@@ -163,7 +174,6 @@
         tasks.Remove(task);
     }
 
-    // Clears all tasks
     private void ClearAll()
     {
         tasks.Clear();
@@ -172,6 +182,6 @@
     public class TaskItem
     {
         public string Text { get; set; } = string.Empty;
-        public bool IsDone { get; set; } = false;
+        public bool IsDone { get; set; } = false; // Pending by default
     }
 }
