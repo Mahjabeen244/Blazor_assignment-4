@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("App07-ThemeToggle")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+79b814ab698946894a823da809d29c8657b4b675")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f7838baed4e2c2689057536286ffa64445ab7d79")]
 [assembly: System.Reflection.AssemblyProductAttribute("App07-ThemeToggle")]
 [assembly: System.Reflection.AssemblyTitleAttribute("App07-ThemeToggle")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
