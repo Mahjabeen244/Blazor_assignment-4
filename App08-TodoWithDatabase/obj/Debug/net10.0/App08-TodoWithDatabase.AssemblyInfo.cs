@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("App08-TodoWithDatabase")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+77b7fb68776e99f8c309a6c44a52baf8ab175326")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7138bacc80b79b24df84e4c9ca46ab2a2b1ab7f2")]
 [assembly: System.Reflection.AssemblyProductAttribute("App08-TodoWithDatabase")]
 [assembly: System.Reflection.AssemblyTitleAttribute("App08-TodoWithDatabase")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
