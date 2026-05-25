@@ -9,12 +9,10 @@
 
     <div class="theme-card" style="border-radius:24px; padding:3rem; max-width:500px; width:100%; text-align:center; transition: all 0.3s ease;">
 
-        <!-- Icon -->
         <div style="font-size:4rem; margin-bottom:1.5rem;">
             @(isDarkMode ? "🌙" : "☀️")
         </div>
 
-        <!-- Title -->
         <h1 class="theme-title" style="font-size:2rem; font-weight:700; margin:0 0 0.5rem; font-family:'Segoe UI',sans-serif; transition: all 0.3s ease;">
             @(isDarkMode ? "Dark Mode" : "Light Mode")
         </h1>
@@ -23,14 +21,12 @@
             @(isDarkMode ? "Easy on the eyes at night" : "Bright and clear for daytime")
         </p>
 
-        <!-- Toggle Button -->
         <button class="theme-toggle-btn"
                 @onclick="ToggleTheme"
                 style="width:100%; padding:1rem 2rem; border-radius:12px; font-size:1rem; font-weight:600; cursor:pointer; font-family:'Segoe UI',sans-serif; transition: all 0.3s ease; margin-bottom:2rem;">
             @(isDarkMode ? "☀️ Switch to Light Mode" : "🌙 Switch to Dark Mode")
         </button>
 
-        <!-- Info Box -->
         <div class="theme-info-box" style="border-radius:12px; padding:1.2rem; margin-bottom:1.5rem; transition: all 0.3s ease;">
             <p style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; margin:0 0 0.8rem; font-family:'Segoe UI',sans-serif;">
                 Current Status
@@ -49,7 +45,6 @@
             </div>
         </div>
 
-        <!-- Reload Proof Message -->
         <p style="font-size:0.78rem; opacity:0.5; font-family:'Segoe UI',sans-serif;">
             Try refreshing the page — your theme will be remembered!
         </p>
@@ -64,14 +59,12 @@
     {
         if (firstRender)
         {
-            // Load saved theme from localStorage
             var savedTheme = await JS.InvokeAsync<string>(
                 "localStorage.getItem", "theme");
 
-            // Set isDarkMode based on saved theme
+    
             isDarkMode = string.IsNullOrEmpty(savedTheme) || savedTheme == "dark";
 
-            // Apply theme to body
             await ApplyTheme();
             StateHasChanged();
         }
@@ -79,23 +72,22 @@
 
     private async Task ToggleTheme()
     {
-        // Flip the theme
+       
         isDarkMode = !isDarkMode;
 
-        // Save to localStorage
+  
         await JS.InvokeVoidAsync(
             "localStorage.setItem",
             "theme",
             isDarkMode ? "dark" : "light");
 
-        // Apply theme to body class
+
         await ApplyTheme();
     }
 
     private async Task ApplyTheme()
     {
-        // Changes body class to dark or light
-        // CSS in app.css reads body.dark or body.light
+        
         await JS.InvokeVoidAsync(
             "document.body.setAttribute",
             "class",
